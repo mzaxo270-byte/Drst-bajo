@@ -1,0 +1,134 @@
+* { margin: 0; padding: 0; box-sizing: border-box; touch-action: none; }
+html, body { height: 100%; overflow: hidden; background: #4a4760; }
+body {
+  font-family: system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+canvas { display: block; }
+
+#reset, #sound, #view {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top));
+  padding: 8px 14px;
+  border: 1px solid #ffc97a66;
+  border-radius: 8px;
+  background: #1d1a26bb;
+  color: #ffe2b8;
+  font: 600 15px system-ui, sans-serif;
+}
+#speed { position: fixed; left: calc(10px + env(safe-area-inset-left)); top: calc(10px + env(safe-area-inset-top)); width: 130px; height: 130px; }
+#reset { right: calc(12px + env(safe-area-inset-right)); }
+
+.pad {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 10px;
+}
+.left { left: calc(14px + env(safe-area-inset-left)); }
+.right { right: calc(14px + env(safe-area-inset-right)); }
+.pad button, #drift, #horn {
+  width: min(19vw, 78px);
+  height: min(19vw, 78px);
+  border-radius: 50%;
+  border: 2px solid #ffc97a99;
+  background: #1d1a2699;
+  color: #ffe2b8;
+  font-size: 26px;
+  touch-action: none;
+}
+.pad button.on, #drift.on, #horn.on { background: #c9813a; color: #fff; }
+#drift { position: fixed; right: calc(14px + env(safe-area-inset-right)); bottom: calc(30px + min(19vw, 78px) + env(safe-area-inset-bottom)); font-weight: 800; }
+#sound, #view { position: fixed; left: calc(150px + env(safe-area-inset-left)); width: 48px; }
+#view { top: calc(62px + env(safe-area-inset-top)); }
+#horn { position: fixed; right: calc(24px + min(19vw, 78px) + env(safe-area-inset-right)); bottom: calc(30px + min(19vw, 78px) + env(safe-area-inset-bottom)); }
+
+/* map */
+#map { position: fixed; right: calc(12px + env(safe-area-inset-right)); top: calc(112px + env(safe-area-inset-top)); width: 112px; height: 112px; border: 2px solid #ffc97a99; border-radius: 10px; touch-action: none; }
+#map.big { right: 50%; top: 50%; width: min(90vw, 80vh); height: min(90vw, 80vh); transform: translate(50%, -50%); z-index: 5; }
+
+/* car menu */
+#carbtn, #carmenu button { width: 48px; height: 48px; border: 1px solid #ffc97a66; border-radius: 8px; background: #1d1a26bb; color: #ffe2b8; font-size: 22px; touch-action: none; }
+#carbtn { position: fixed; left: calc(150px + env(safe-area-inset-left)); top: calc(112px + env(safe-area-inset-top)); }
+#carmenu { position: fixed; left: calc(14px + env(safe-area-inset-left)); top: calc(266px + env(safe-area-inset-top)); display: flex; gap: 6px; }
+#carmenu[hidden], #alert[hidden] { display: none; }
+#carmenu button.on { background: #c9813a; color: #fff; }
+#carmenu button.flash, #carbtn.flash { background: #ffb000; color: #000; }
+
+/* police on/off button */
+#policebtn { position: fixed; left: calc(150px + env(safe-area-inset-left)); top: calc(162px + env(safe-area-inset-top)); width: 48px; height: 48px; border: 1px solid #ffc97a66; border-radius: 8px; background: #1d1a26bb; font-size: 22px; opacity: 0.55; }
+#policebtn.on { opacity: 1; background: #2050ff; }
+#policebtn.locked { background: #8c1d18; }
+
+/* caught screen */
+#busted { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; animation: lights 0.4s steps(1) infinite; }
+#busted[hidden] { display: none; }
+#busted b { max-width: 90vw; padding: 14px 24px; border: 5px solid #fff; border-radius: 12px; background: #8c1d18; color: #fff; font: 900 clamp(26px, 8vw, 56px) system-ui, sans-serif; text-align: center; transform: rotate(-8deg); animation: stamp 0.35s ease-in both; }
+@keyframes lights { 0% { box-shadow: inset 0 0 90px 35px #ff2020cc; } 50% { box-shadow: inset 0 0 90px 35px #2050ffcc; } }
+@keyframes stamp { from { transform: scale(4) rotate(-8deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #busted { animation: none; box-shadow: inset 0 0 90px 35px #8c1d18cc; } #busted b { animation: none; } }
+
+/* start screen */
+#start { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 16px; background: linear-gradient(#221d33, #7a4a62 60%, #e0915a); color: #ffe2b8; text-align: center; }
+#start[hidden], #start.ready #loading { display: none; }
+#start .by { font: 700 15px system-ui, sans-serif; color: #ffc97a; }
+#start h1 { font: 900 clamp(28px, 9vw, 52px) system-ui, sans-serif; }
+#start .road { width: 220px; height: 54px; border-block: 3px solid #ffe2b8; background: repeating-linear-gradient(90deg, #ffc97a 0 30px, transparent 30px 60px) 0 50% / 60px 4px repeat-x #2b2833; animation: drive 0.45s linear infinite; }
+@keyframes drive { to { background-position: -60px 50%; } }
+#loading { width: 220px; height: 10px; border-radius: 5px; overflow: hidden; background: #0006; }
+#loading i { display: block; height: 100%; background: #ff8a2a; animation: fill 2.4s ease-in-out both; }
+@keyframes fill { from { width: 0; } to { width: 100%; } }
+#choose { display: none; flex-direction: column; gap: 10px; width: min(300px, 90vw); }
+#start.ready #choose { display: flex; }
+#choose button { padding: 14px; border: 2px solid #ffc97a; border-radius: 12px; background: #1d1a26dd; color: #ffe2b8; font: 700 18px system-ui, sans-serif; }
+@media (max-height: 500px) { #start { gap: 8px; } #start .road { display: none; } }
+
+/* settings */
+#menubtn { position: fixed; left: calc(202px + env(safe-area-inset-left)); top: calc(162px + env(safe-area-inset-top)); width: 48px; height: 48px; border: 1px solid #ffc97a66; border-radius: 8px; background: #1d1a26bb; font-size: 22px; }
+#menu { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: #000a; color: #ffe2b8; text-align: center; }
+#menu[hidden], .pad[hidden], #lockNote[hidden] { display: none; }
+#menu .card { display: flex; flex-direction: column; gap: 8px; width: min(320px, 92vw); max-height: 96vh; overflow-y: auto; padding: 16px; border: 2px solid #ffc97a99; border-radius: 14px; background: #1d1a26; }
+#menu .row { display: flex; gap: 8px; }
+#menu button { flex: 1; padding: 10px; border: 1px solid #ffc97a66; border-radius: 10px; background: #332e42; color: #ffe2b8; font: 700 15px system-ui, sans-serif; }
+#menu button.on { background: #c9813a; color: #fff; }
+#menu button:disabled { opacity: 0.4; }
+#lockNote { color: #ff9a85; font-size: 12px; }
+
+/* speed limit sign */
+#limit { position: fixed; left: calc(16px + env(safe-area-inset-left)); top: calc(150px + env(safe-area-inset-top)); display: flex; align-items: center; gap: 6px; pointer-events: none; color: #ffe2b8; font: 600 12px system-ui, sans-serif; text-shadow: 0 1px 2px #000; }
+#limit b { display: grid; place-items: center; width: 50px; height: 50px; border: 6px solid #d6271d; border-radius: 50%; background: #fff; color: #111; font-size: 19px; text-shadow: none; }
+#limit.over b { animation: over 0.5s steps(2, start) infinite; }
+@keyframes over { to { background: #ffb000; } }
+
+/* police message: small, under the map */
+#alert { position: fixed; right: calc(12px + env(safe-area-inset-right)); top: calc(232px + env(safe-area-inset-top)); max-width: 130px; padding: 3px 6px; border-radius: 6px; background: #8c1d1899; color: #fff; font: 600 10px system-ui, sans-serif; text-align: center; pointer-events: none; z-index: 4; }
+#alert.good { background: #2f6b3add; }
+
+@media (max-height: 500px) {
+  #map { right: calc(200px + env(safe-area-inset-right)); top: calc(10px + env(safe-area-inset-top)); width: 100px; height: 100px; }
+  #map.big { right: 50%; top: 50%; width: 80vh; height: 80vh; }
+  #alert { right: calc(200px + env(safe-area-inset-right)); top: calc(116px + env(safe-area-inset-top)); }
+  #policebtn { top: calc(112px + env(safe-area-inset-top)); }
+  #menubtn { top: calc(112px + env(safe-area-inset-top)); }
+  #carbtn { left: calc(206px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top)); }
+  #carmenu { left: calc(260px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top)); }
+}
+
+/* small language button in the corner of the start screen */
+#choose #startLang { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: calc(10px + env(safe-area-inset-right)); padding: 6px 10px; border-width: 1px; border-radius: 8px; font-size: 13px; }
+
+/* very narrow phones: keep police and settings side by side without touching the map */
+@media (max-width: 374px) and (min-height: 501px) {
+  #policebtn, #menubtn { width: 42px; }
+  #menubtn { left: calc(194px + env(safe-area-inset-left)); }
+}
+
+/* sideways phone: the whole settings card fits on screen */
+@media (max-height: 500px) {
+  #menu .card { width: min(420px, 92vw); max-height: calc(100% - 12px); gap: 6px; padding: 10px 14px; }
+  #menu h2 { font-size: 18px; }
+  #menu button { padding: 8px; }
+}

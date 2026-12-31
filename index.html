@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>درست باژو</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="speed" width="300" height="300"></canvas>
+<button id="reset" dir="auto">ترومبێلێ ڤەگەڕینە</button>
+<button id="drift" data-key="drift" aria-label="Drift">P</button>
+<button id="sound" aria-label="Sound on or off">🔊</button>
+<button id="view" aria-label="Change view">👁</button>
+<button id="horn" data-key="horn" aria-label="Horn">📣</button>
+<canvas id="map" width="360" height="360" aria-label="Map"></canvas>
+<button id="carbtn" aria-label="Car controls">🚗</button>
+<div id="carmenu" hidden>
+  <button id="sigL" class="sig" aria-label="Left signal">⬅</button>
+  <button id="sigR" class="sig" aria-label="Right signal">➡</button>
+  <button id="hazard" aria-label="Hazard lights">⚠️</button>
+  <button id="lights" aria-label="Headlights">💡</button>
+</div>
+<button id="policebtn" aria-label="Police on or off" aria-pressed="false">🚓</button>
+<div id="start">
+  <h1 dir="rtl">درست باژو</h1>
+  <p class="by" data-t="by" dir="auto"></p>
+  <div class="road"></div>
+  <div id="loading"><i></i></div>
+  <div id="choose">
+    <p data-t="where" dir="auto"></p>
+    <button id="goCity" data-t="city" dir="auto"></button>
+    <button id="goHighway" data-t="hw" dir="auto"></button>
+    <button id="startLang" data-t="other" dir="auto"></button>
+  </div>
+</div>
+<button id="menubtn" aria-label="Settings">⚙️</button>
+<div id="menu" hidden>
+  <div class="card">
+    <h2 data-t="settings" dir="auto"></h2>
+    <p data-t="place" dir="auto"></p>
+    <div class="row"><button id="menuCity" data-t="city" dir="auto"></button><button id="menuHighway" data-t="hw" dir="auto"></button></div>
+    <p id="lockNote" data-t="locked" dir="auto" hidden></p>
+    <button id="menuLang" data-t="other" dir="auto"></button>
+    <button id="menuClose" data-t="close" dir="auto"></button>
+  </div>
+</div>
+<div id="busted" dir="auto" hidden><b id="bustedText"></b></div>
+<div id="limit"><b id="limitNum">70</b><span id="limitText" dir="auto"></span></div>
+<div id="alert" dir="auto" hidden></div>
+<div class="pad left">
+  <button data-key="left" aria-label="Steer left">◀</button>
+  <button data-key="right" aria-label="Steer right">▶</button>
+</div>
+<div class="pad right">
+  <button data-key="back" aria-label="Brake or reverse">▼</button>
+  <button data-key="gas" aria-label="Accelerate">▲</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
